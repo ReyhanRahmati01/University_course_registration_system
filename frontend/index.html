@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سیستم انتخاب واحد دانشگاهی</title>
+</head>
+<body>
+    <div id="welcome-message" style="background-color: #e8f4fd; color: #1a56db; padding: 12px; margin-bottom: 15px; border-radius: 6px; text-align: center; font-weight: bold; font-size: 1.1em; border: 1px solid #c3ddfd;">به سامانه انتخاب واحد خوش آمدید</div>
+
+    <div id="summary-box" style="background-color: #f8f9fa; border: 1px solid #ddd; padding: 12px; margin-bottom: 20px; border-radius: 6px;">
+        <h3 style="margin-top: 0;">خلاصه وضعیت سیستم</h3>
+        <p>تعداد دانشجویان: <span id="sum-students">0</span> | تعداد اساتید: <span id="sum-professors">0</span> | تعداد دروس: <span id="sum-courses">0</span></p>
+        <button id="btn-refresh-summary">به‌روزرسانی آمار</button>
+    </div>
+
+    <h1>سیستم مدیریت و انتخاب واحد دانشگاهی</h1>
+
+    <div>
+        <h2>مدیریت دانشجویان</h2>
+        <form id="form-student">
+            <div>
+                <label>نام:</label>
+                <input type="text" id="st-first-name" required minlength="2">
+            </div>
+            <div>
+                <label>نام خانوادگی:</label>
+                <input type="text" id="st-last-name" required minlength="2">
+            </div>
+            <div>
+                <label>شماره دانشجویی:</label>
+                <input type="text" id="st-number" required minlength="3">
+            </div>
+            <div>
+                <label>رشته:</label>
+                <input type="text" id="st-major" required minlength="2">
+            </div>
+            <br>
+            <button type="submit" id="btn-student-submit">ثبت دانشجو</button>
+            <button type="button" id="btn-student-cancel" style="display:none;">انصراف</button>
+        </form>
+        <br>
+        <button id="btn-get-students">مشاهده دانشجویان</button>
+        <br><br>
+        <table border="1" id="tbl-students">
+            <thead>
+                <tr>
+                    <th>شماره دانشجویی</th>
+                    <th>نام</th>
+                    <th>نام خانوادگی</th>
+                    <th>رشته</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div id="msg-student"></div>
+    </div>
+
+    <hr>
+
+    <div>
+        <h2>مدیریت اساتید</h2>
+        <form id="form-professor">
+            <div>
+                <label>نام:</label>
+                <input type="text" id="prof-first-name" required minlength="2">
+            </div>
+            <div>
+                <label>نام خانوادگی:</label>
+                <input type="text" id="prof-last-name" required minlength="2">
+            </div>
+            <div>
+                <label>شماره استادی (کد پرسنلی):</label>
+                <input type="text" id="prof-code" required minlength="3">
+            </div>
+            <div>
+                <label>دانشکده:</label>
+                <input type="text" id="prof-department" required minlength="2">
+            </div>
+            <br>
+            <button type="submit" id="btn-professor-submit">ثبت استاد</button>
+            <button type="button" id="btn-professor-cancel" style="display:none;">انصراف</button>
+        </form>
+        <br>
+        <button id="btn-get-professors">مشاهده اساتید</button>
+        <br><br>
+        <table border="1" id="tbl-professors">
+            <thead>
+                <tr>
+                    <th>شماره استادی</th>
+                    <th>نام</th>
+                    <th>نام خانوادگی</th>
+                    <th>دانشکده</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div id="msg-professor"></div>
+    </div>
+
+    <hr>
+
+    <div>
+        <h2>مدیریت دروس</h2>
+        <form id="form-course">
+            <div>
+                <label>عنوان درس:</label>
+                <input type="text" id="course-title" required minlength="2">
+            </div>
+            <div>
+                <label>کد درس:</label>
+                <input type="text" id="course-code" required minlength="2">
+            </div>
+            <div>
+                <label>تعداد واحد:</label>
+                <input type="number" id="course-unit" required min="1" max="5">
+            </div>
+            <div>
+                <label>ظرفیت:</label>
+                <input type="number" id="course-capacity" required min="1" max="200">
+            </div>
+            <div>
+                <label>رشته:</label>
+                <input type="text" id="course-major" required minlength="2">
+            </div>
+            <br>
+            <button type="submit" id="btn-course-submit">ثبت درس</button>
+            <button type="button" id="btn-course-cancel" style="display:none;">انصراف</button>
+        </form>
+        <br>
+        <button id="btn-get-courses">مشاهده دروس</button>
+        <br><br>
+        <table border="1" id="tbl-courses">
+            <thead>
+                <tr>
+                    <th>کد درس</th>
+                    <th>عنوان</th>
+                    <th>تعداد واحد</th>
+                    <th>ظرفیت</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div id="msg-course"></div>
+    </div>
+
+    <hr>
+
+    <div>
+        <h2>انتخاب واحد دانشجو</h2>
+        <div>
+            <label>شماره دانشجویی:</label>
+            <input type="text" id="sel-student-id">
+        </div>
+        <div>
+            <label>کد درس:</label>
+            <input type="text" id="sel-course-id">
+        </div>
+        <br>
+        <button id="btn-select-course">انتخاب درس</button>
+        <button id="btn-remove-course">حذف درس</button>
+        <div id="msg-selection"></div>
+    </div>
+
+    <hr>
+
+    <div>
+        <h2>تخصیص درس به استاد</h2>
+        <div>
+            <label>شماره استادی (کد پرسنلی):</label>
+            <input type="text" id="assign-prof-id">
+        </div>
+        <div>
+            <label>کد درس:</label>
+            <input type="text" id="assign-course-id">
+        </div>
+        <br>
+        <button id="btn-assign-course">تخصیص درس به استاد</button>
+        <div id="msg-assign"></div>
+    </div>
+
+    <hr>
+
+    <div>
+        <h2>تعویض استاد درس</h2>
+        <div>
+            <label>کد درس:</label>
+            <input type="text" id="change-course-id">
+        </div>
+        <div>
+            <label>کد پرسنلی استاد جدید:</label>
+            <input type="text" id="change-prof-id">
+        </div>
+        <br>
+        <button id="btn-change-professor">تعویض استاد</button>
+        <div id="msg-change"></div>
+    </div>
+
+    <hr>
+
+    <div>
+        <h2>مشاهده دروس دانشجو</h2>
+        <div>
+            <label>شماره دانشجویی:</label>
+            <input type="text" id="st-courses-id">
+            <button id="btn-show-st-courses">نمایش دروس</button>
+        </div>
+        <br>
+        <table border="1" id="tbl-st-courses">
+            <thead>
+                <tr>
+                    <th>کد درس</th>
+                    <th>عنوان</th>
+                    <th>تعداد واحد</th>
+                    <th>ظرفیت</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div id="msg-st-courses"></div>
+    </div>
+
+    <hr>
+
+    <div>
+        <h2>مشاهده دروس استاد</h2>
+        <div>
+            <label>شماره استادی (کد پرسنلی):</label>
+            <input type="text" id="prof-courses-id">
+            <button id="btn-show-prof-courses">نمایش دروس</button>
+        </div>
+        <br>
+        <table border="1" id="tbl-prof-courses">
+            <thead>
+                <tr>
+                    <th>کد درس</th>
+                    <th>عنوان</th>
+                    <th>تعداد واحد</th>
+                    <th>ظرفیت</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div id="msg-prof-courses"></div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
